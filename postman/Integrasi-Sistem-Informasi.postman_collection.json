@@ -1451,6 +1451,56 @@
               }
             }
           ]
+        },
+        {
+          "name": "6 GraphQL membership dengan mahasiswa dan paket",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/graphql",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query MembershipLengkap($id: ID!) { membership(id: $id) { id status start_date end_date order_id mahasiswa { nim nama } plan { nama harga } } }\",\n  \"variables\": {\n    \"id\": \"{{membership_id}}\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "7 GraphQL mahasiswa beserta membership",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/graphql",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query MahasiswaDanMembership($id: ID!) { mahasiswa(id: $id) { nim nama memberships { status plan { nama } } } }\",\n  \"variables\": {\n    \"id\": 1\n  }\n}"
+            }
+          }
         }
       ]
     }
