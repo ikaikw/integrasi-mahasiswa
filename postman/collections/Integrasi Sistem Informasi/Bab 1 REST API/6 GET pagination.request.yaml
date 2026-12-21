@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/mahasiswa?per_page=2&page=1"
+method: GET
+queryParams:
+  per_page: "2"
+  page: "1"
+scripts:
+  - type: afterResponse
+    code: pm.test('Status 200', () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 7000

@@ -1,0 +1,31 @@
+$kind: http-request
+url: "{{base_url}}/api/webhooks/midtrans"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "order_id": "MEM-999-1",
+      "transaction_status": "settlement",
+      "status_code": "200",
+      "gross_amount": "20000.00",
+      "fraud_status": "accept",
+      "signature_key": "dihitung-oleh-pre-request-script"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      // Menghitung signature_key = SHA-512(order_id + status_code + gross_amount + server_key)
+      const body = JSON.parse(pm.request.body.raw);
+      const key = pm.variables.get('server_key');
+
+      const raw = body.order_id + body.status_code + body.gross_amount + key;
+      body.signature_key = CryptoJS.SHA512(raw).toString();
+      pm.request.body.raw = JSON.stringify(body, null, 2);
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test('Status 404', () => pm.response.to.have.status(404));
+    language: text/javascript
+order: 8000

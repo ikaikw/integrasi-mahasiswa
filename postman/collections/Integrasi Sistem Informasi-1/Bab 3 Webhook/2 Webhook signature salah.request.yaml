@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{base_url}}/api/webhooks/midtrans"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "order_id": "{{order_id}}",
+      "transaction_status": "settlement",
+      "status_code": "200",
+      "gross_amount": "20000.00",
+      "fraud_status": "accept",
+      "signature_key": "salah"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('Status 403', () => pm.response.to.have.status(403));
+    language: text/javascript
+order: 4000

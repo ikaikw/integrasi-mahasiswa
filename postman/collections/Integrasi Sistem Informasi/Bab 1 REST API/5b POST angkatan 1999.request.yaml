@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/mahasiswa"
+method: POST
+headers:
+  Idempotency-Key: mhs-invalid-b
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "nim": "990001",
+      "nama": "Angkatan Lama",
+      "angkatan": 1999,
+      "jurusan": "Teknologi Informasi"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('Status 422', () => pm.response.to.have.status(422));
+    language: text/javascript
+order: 6000

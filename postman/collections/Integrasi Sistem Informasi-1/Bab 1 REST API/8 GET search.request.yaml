@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/mahasiswa?search=Ayu&per_page=10"
+method: GET
+queryParams:
+  search: Ayu
+  per_page: "10"
+scripts:
+  - type: afterResponse
+    code: pm.test('Status 200', () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 16000

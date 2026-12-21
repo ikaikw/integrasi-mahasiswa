@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{base_url}}/graphql"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "query": "query { mahasiswas(first: 5) { data { nim nama } } }"
+    }
+order: 2000

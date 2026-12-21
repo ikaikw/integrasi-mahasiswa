@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{base_url}}/api/memberships/{{membership_id}}/pay"
+method: POST
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201', () => pm.response.to.have.status(201));
+      pm.collectionVariables.set('order_id', pm.response.json().data.order_id);
+    language: text/javascript
+order: 3000

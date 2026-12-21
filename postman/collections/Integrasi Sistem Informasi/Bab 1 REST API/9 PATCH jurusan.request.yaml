@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/mahasiswa/1"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "jurusan": "Teknologi Rekayasa Perangkat Lunak"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('Status 200', () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 11000
