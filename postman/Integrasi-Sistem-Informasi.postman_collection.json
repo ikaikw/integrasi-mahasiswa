@@ -924,6 +924,31 @@
           }
         },
         {
+          "name": "5b Filter jurusan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/graphql",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query { mahasiswas(jurusan: \\\"Teknologi Informasi\\\", first: 10) { data { nim nama angkatan jurusan } paginatorInfo { total } } }\"\n}"
+            }
+          }
+        },
+        {
           "name": "6 Detail dengan variable",
           "request": {
             "method": "POST",
@@ -1049,7 +1074,32 @@
           }
         },
         {
-          "name": "9b Validasi: angkatan 1999",
+          "name": "9b Validasi: nama lebih dari 100 karakter",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/graphql",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation TambahMahasiswa($input: CreateMahasiswaInput!) { createMahasiswa(input: $input) { id } }\",\n  \"variables\": {\n    \"input\": {\n      \"nim\": \"990002\",\n      \"nama\": \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\n      \"angkatan\": 2023,\n      \"jurusan\": \"Teknologi Informasi\"\n    }\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "9c Validasi: angkatan 1999",
           "request": {
             "method": "POST",
             "header": [
